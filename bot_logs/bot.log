@@ -1,0 +1,228 @@
+2025-10-20 21:45:03,187 - __main__ - INFO - 🚀 Запуск Telegram бота в Docker...
+2025-10-20 21:45:03,195 - __main__ - INFO - 🤖 Бот запущен и готов к работе...
+2025-10-20 21:45:03,196 - aiogram.dispatcher - INFO - Start polling
+2025-10-20 21:45:06,064 - aiogram.dispatcher - INFO - Run polling for bot @Weather_service_VBG_bot id=8258273103 - 'Weather_service'
+2025-10-20 21:45:14,861 - aiogram.event - INFO - Update id=997608299 is handled. Duration 215 ms by bot id=8258273103
+2025-10-20 21:45:21,127 - aiogram.event - INFO - Update id=997608300 is handled. Duration 69 ms by bot id=8258273103
+2025-10-20 21:45:23,739 - aiogram.event - INFO - Update id=997608301 is handled. Duration 166 ms by bot id=8258273103
+2025-10-20 21:45:30,393 - aiogram.event - INFO - Update id=997608302 is handled. Duration 130 ms by bot id=8258273103
+2025-10-20 21:45:34,378 - aiogram.event - INFO - Update id=997608303 is handled. Duration 167 ms by bot id=8258273103
+2025-10-20 21:45:41,131 - aiogram.event - INFO - Update id=997608304 is handled. Duration 87 ms by bot id=8258273103
+2025-10-20 21:45:47,815 - aiogram.event - INFO - Update id=997608305 is handled. Duration 74 ms by bot id=8258273103
+2025-10-20 21:45:53,697 - aiogram.event - INFO - Update id=997608306 is handled. Duration 83 ms by bot id=8258273103
+2025-10-20 21:45:58,776 - aiogram.event - INFO - Update id=997608307 is handled. Duration 79 ms by bot id=8258273103
+2025-10-20 21:46:05,302 - aiogram.event - INFO - Update id=997608308 is handled. Duration 76 ms by bot id=8258273103
+2025-10-20 21:46:12,657 - aiogram.event - INFO - Update id=997608309 is handled. Duration 83 ms by bot id=8258273103
+2025-10-20 21:46:50,023 - aiogram.dispatcher - WARNING - Received SIGTERM signal
+2025-10-20 21:46:50,024 - aiogram.dispatcher - INFO - Polling stopped for bot @Weather_service_VBG_bot id=8258273103 - 'Weather_service'
+2025-10-20 21:46:50,025 - aiogram.dispatcher - INFO - Polling stopped
+2025-10-20 21:55:24,416 - __main__ - INFO - 🚀 Запуск Telegram бота в Docker...
+2025-10-20 21:55:24,423 - __main__ - INFO - 🤖 Бот запущен и готов к работе...
+2025-10-20 21:55:24,423 - aiogram.dispatcher - INFO - Start polling
+2025-10-20 21:55:24,634 - aiogram.dispatcher - INFO - Run polling for bot @Weather_service_VBG_bot id=8258273103 - 'Weather_service'
+2025-10-20 21:55:38,077 - aiogram.event - INFO - Update id=997608310 is handled. Duration 208 ms by bot id=8258273103
+2025-10-20 21:55:43,360 - aiogram.event - INFO - Update id=997608311 is handled. Duration 139 ms by bot id=8258273103
+2025-10-20 21:55:47,485 - aiogram.event - INFO - Update id=997608312 is handled. Duration 74 ms by bot id=8258273103
+2025-10-20 21:55:55,217 - aiogram.event - INFO - Update id=997608313 is not handled. Duration 2 ms by bot id=8258273103
+2025-10-20 21:55:55,218 - aiogram.event - ERROR - Cause exception while process update id=997608313 by bot id=8258273103
+AttributeError: 'Message' object has no attribute 'answer_chat_action'
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/dispatcher.py", line 309, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/dispatcher.py", line 158, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/middlewares/error.py", line 25, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/middlewares/user_context.py", line 56, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/fsm/middleware.py", line 42, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/event/telegram.py", line 121, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/event/handler.py", line 43, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/dispatcher.py", line 276, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/router.py", line 146, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/router.py", line 141, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/router.py", line 174, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/router.py", line 146, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/router.py", line 141, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/router.py", line 166, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/event/telegram.py", line 121, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/event/handler.py", line 43, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/bot/handlers/weather_city.py", line 45, in handle_city_input
+    await message.answer_chat_action("typing")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pydantic/main.py", line 991, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'Message' object has no attribute 'answer_chat_action'. Did you mean: 'answer_animation'?
+2025-10-20 21:56:14,516 - aiogram.event - INFO - Update id=997608314 is not handled. Duration 2 ms by bot id=8258273103
+2025-10-20 21:56:14,517 - aiogram.event - ERROR - Cause exception while process update id=997608314 by bot id=8258273103
+AttributeError: 'Message' object has no attribute 'answer_chat_action'
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/dispatcher.py", line 309, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/dispatcher.py", line 158, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/middlewares/error.py", line 25, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/middlewares/user_context.py", line 56, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/fsm/middleware.py", line 42, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/event/telegram.py", line 121, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/event/handler.py", line 43, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/dispatcher.py", line 276, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/router.py", line 146, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/router.py", line 141, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/router.py", line 174, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/router.py", line 146, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/router.py", line 141, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/router.py", line 166, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/event/telegram.py", line 121, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/event/handler.py", line 43, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/bot/handlers/weather_city.py", line 45, in handle_city_input
+    await message.answer_chat_action("typing")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pydantic/main.py", line 991, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'Message' object has no attribute 'answer_chat_action'. Did you mean: 'answer_animation'?
+2025-10-20 21:56:35,791 - aiogram.event - INFO - Update id=997608315 is handled. Duration 70 ms by bot id=8258273103
+2025-10-20 21:56:38,444 - aiogram.event - INFO - Update id=997608316 is handled. Duration 147 ms by bot id=8258273103
+2025-10-20 21:56:43,181 - aiogram.event - INFO - Update id=997608317 is not handled. Duration 2 ms by bot id=8258273103
+2025-10-20 21:56:43,181 - aiogram.event - ERROR - Cause exception while process update id=997608317 by bot id=8258273103
+AttributeError: 'Message' object has no attribute 'answer_chat_action'
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/dispatcher.py", line 309, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/dispatcher.py", line 158, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/middlewares/error.py", line 25, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/middlewares/user_context.py", line 56, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/fsm/middleware.py", line 42, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/event/telegram.py", line 121, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/event/handler.py", line 43, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/dispatcher.py", line 276, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/router.py", line 146, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/router.py", line 141, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/router.py", line 174, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/router.py", line 146, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/router.py", line 141, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/router.py", line 166, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/event/telegram.py", line 121, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/aiogram/dispatcher/event/handler.py", line 43, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "/app/bot/handlers/weather_city.py", line 45, in handle_city_input
+    await message.answer_chat_action("typing")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pydantic/main.py", line 991, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'Message' object has no attribute 'answer_chat_action'. Did you mean: 'answer_animation'?
+2025-10-20 21:58:46,119 - aiogram.dispatcher - WARNING - Received SIGTERM signal
+2025-10-20 21:58:46,120 - aiogram.dispatcher - INFO - Polling stopped for bot @Weather_service_VBG_bot id=8258273103 - 'Weather_service'
+2025-10-20 21:58:46,121 - aiogram.dispatcher - INFO - Polling stopped
+2025-10-20 21:59:40,415 - __main__ - INFO - 🚀 Запуск Telegram бота в Docker...
+2025-10-20 21:59:40,422 - __main__ - INFO - 🤖 Бот запущен и готов к работе...
+2025-10-20 21:59:40,423 - aiogram.dispatcher - INFO - Start polling
+2025-10-20 21:59:40,582 - aiogram.dispatcher - INFO - Run polling for bot @Weather_service_VBG_bot id=8258273103 - 'Weather_service'
+2025-10-20 21:59:43,727 - aiogram.event - INFO - Update id=997608318 is handled. Duration 168 ms by bot id=8258273103
+2025-10-20 21:59:47,090 - aiogram.event - INFO - Update id=997608319 is handled. Duration 70 ms by bot id=8258273103
+2025-10-20 21:59:49,850 - aiogram.event - INFO - Update id=997608320 is handled. Duration 88 ms by bot id=8258273103
+2025-10-20 21:59:52,653 - aiogram.event - INFO - Update id=997608321 is handled. Duration 68 ms by bot id=8258273103
+2025-10-20 21:59:59,648 - func - INFO - Weather API request params: {'q': 'Выборг', 'units': 'metric', 'lang': 'ru', 'APPID': '227e45ea036ecf56ef18ea25202952aa'}
+2025-10-20 21:59:59,802 - func - INFO - Weather API request URL: http://api.openweathermap.org/data/2.5/weather?q=%D0%92%D1%8B%D0%B1%D0%BE%D1%80%D0%B3&units=metric&lang=ru&APPID=227e45ea036ecf56ef18ea25202952aa
+2025-10-20 21:59:59,803 - func - INFO - Weather API status code: 200
+2025-10-20 21:59:59,804 - func - INFO - Weather API response headers: {'Date': 'Mon, 20 Oct 2025 21:59:59 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '503', 'Connection': 'keep-alive', 'X-Cache-Key': '/data/2.5/weather?APPID=227e45ea036ecf56ef18ea25202952aa&lang=ru&q=%d0%92%d1%8b%d0%b1%d0%be%d1%80%d0%b3&units=metric', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Credentials': 'true', 'Access-Control-Allow-Methods': 'GET, POST'}
+2025-10-20 21:59:59,804 - func - INFO - Weather API response text: {"coord":{"lon":28.7528,"lat":60.7076},"weather":[{"id":804,"main":"Clouds","description":"пасмурно","icon":"04n"}],"base":"stations","main":{"temp":7.27,"feels_like":5.35,"temp_min":7.27,"temp_max":7.27,"pressure":1015,"humidity":85,"sea_level":1015,"grnd_level":1013},"visibility":10000,"wind":{"speed":2.82,"deg":238,"gust":7.61},"clouds":{"all":100},"dt":1760997599,"sys":{"country":"RU","sunrise":1761022866,"sunset":1761057468},"timezone":10800,"id":470546,"name":"Выборг","cod":200}
+2025-10-20 21:59:59,888 - aiogram.event - INFO - Update id=997608322 is handled. Duration 310 ms by bot id=8258273103
+2025-10-20 22:00:09,902 - func - INFO - Weather API request params: {'q': 'спасибо', 'units': 'metric', 'lang': 'ru', 'APPID': '227e45ea036ecf56ef18ea25202952aa'}
+2025-10-20 22:00:10,032 - func - INFO - Weather API request URL: http://api.openweathermap.org/data/2.5/weather?q=%D1%81%D0%BF%D0%B0%D1%81%D0%B8%D0%B1%D0%BE&units=metric&lang=ru&APPID=227e45ea036ecf56ef18ea25202952aa
+2025-10-20 22:00:10,032 - func - INFO - Weather API status code: 404
+2025-10-20 22:00:10,033 - func - INFO - Weather API response headers: {'Date': 'Mon, 20 Oct 2025 22:00:09 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '40', 'Connection': 'keep-alive', 'X-Cache-Key': '/data/2.5/weather?APPID=227e45ea036ecf56ef18ea25202952aa&lang=ru&q=%d1%81%d0%bf%d0%b0%d1%81%d0%b8%d0%b1%d0%be&units=metric', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Credentials': 'true', 'Access-Control-Allow-Methods': 'GET, POST'}
+2025-10-20 22:00:10,033 - func - INFO - Weather API response text: {"cod":"404","message":"city not found"}
+2025-10-20 22:00:10,034 - func - ERROR - Weather API error: city not found
+2025-10-20 22:00:10,103 - aiogram.event - INFO - Update id=997608323 is handled. Duration 268 ms by bot id=8258273103
+2025-10-20 22:00:15,258 - aiogram.dispatcher - WARNING - Received SIGTERM signal
+2025-10-20 22:00:15,259 - aiogram.dispatcher - INFO - Polling stopped for bot @Weather_service_VBG_bot id=8258273103 - 'Weather_service'
+2025-10-20 22:00:15,260 - aiogram.dispatcher - INFO - Polling stopped

@@ -1,0 +1,106 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    networks:
+      - weather-service-net
+    restart: on-failure
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:password@db:5432/weather_service
+      OPENWEATHER_API_KEY: str = '227e45ea036ecf56ef18ea25202952aa'
+      OPENWEATHER_BASE_URL: str = "http://api.openweathermap.org/data/2.5/weather"
+      BOT_TOKEN: str = '8258273103:AAHECdO_9YVd6G2r2c_i_GIp4IJ2ObAuQ0k'
+      
+     # OPENWEATHER_TIMEOUT: int = 30  # Увеличиваем таймаут
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+
+  db:
+    image: postgres:16
+    restart: always
+    shm_size: 128mb
+    environment:
+      POSTGRES_PASSWORD: password
+      POSTGRES_USER: postgres
+      POSTGRES_DB: weather_service
+    ports:
+      - '5432:5432'
+    networks:
+      - weather-service-net
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d weather_service"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pgadmin:
+    image: dpage/pgadmin4
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - '5051:80'
+    networks:
+      - weather-service-net
+    depends_on:
+      db:
+        condition: service_healthy
+
+  migrations:
+    build:
+      context: .
+      dockerfile: Dockerfile.migrations
+    networks:
+      - weather-service-net
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:password@db:5432/weather_service
+    volumes:
+      - ./alembic:/online_shop/alembic  # Добавьте эту строку
+    command: >
+      sh -c "
+        until pg_isready -h db -p 5432; do
+          echo 'Waiting for database...'
+          sleep 2
+        done
+        alembic upgrade head
+      "
+
+  telegram-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile.bot
+    networks:
+      - weather-service-net
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      BOT_TOKEN: str = '8258273103:AAHECdO_9YVd6G2r2c_i_GIp4IJ2ObAuQ0k'
+      API_BASE_URL: http://app:8000
+      DEBUG: False
+      LOG_LEVEL: INFO
+    volumes:
+      - ./bot_logs:/app/logs
+    profiles:
+      - bot  # Опциональный профиль для отдельного запуска
+
+volumes:
+  postgres_data:
+
+networks:
+  weather-service-net:
+    driver: bridge
